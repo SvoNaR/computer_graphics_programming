@@ -1,0 +1,43 @@
+Элементы графических сцен (курсовой проект, вариант 19). Совмещение 2D-векторной и 2D-растровой частей в одной тематической сцене «Рыжая ворона» допускается методическими указаниями.
+
+Сцена 3D (World3D / Scene3D)
+- Примитивы: quad-сетка земли, цилиндры, кубы, конусы, сферы, тор, призмы — см. объекты площадки в коде (классы *Object, файлы вида GroundObject.cs, BenchObject.cs и т.д. в scenes/3d/meshes/).
+- Геометрические преобразования: камера (не объект сцены), перенос/масштаб персонажей в логике сцены.
+- Текстурирование: текстуры площадки по методике проекта.
+- Фрактал: кривая дракона — в 2D-режимах (ниже).
+- Растровый фильтр: гауссово размытие — 2D растровая сцена (Scene2DRaster), пункт меню и клавиша B.
+- Поверхность вращения: мяч и гнездо (кубический сплайн + LatheMesh в 3D); в 2D-векторе — тело вращения (BallRevolution) по меридиану (BallSplines, CubicSpline).
+- Анимация: качели, ворона, частицы, мяч и т.д.
+- Управление: стрелки — мальчик; I K J L, U/M — ворона (3D); камера WASD в режиме полёта.
+- Взаимодействие: столкновения, упругость мяча, препятствия.
+
+2D векторная сцена (Scene2DVector, scenes/2d/vector/core/, scenes/2d/vector/figures/)
+- Композиция: небо, земля, домик, песочница, дерево (VectorBackdrop); логические координаты и FitToViewport (Layout2D).
+- Фрактал: кривая дракона в песочнице (DragonFractal, DragonCurve).
+- Кубический сплайн: меридиан мяча (BallSplines + CubicSpline), тело вращения (BallRevolution).
+- Закраска: GL_QUADS / TRIANGLES / LINE_STRIP, палитра Palette.
+- Управление: стрелки — мальчик (BoyWalk, BoyDraw); ворона — цикл полёта (CrowFlight, CrowDraw).
+- Анимация: фаза для облака (swingPhase в Scene2DVector), вращение мяча, крылья вороны.
+
+2D растровая сцена (Scene2DRaster + RasterLayer; pipeline: RasterBuffer, SpriteAtlas, SpriteDraw)
+- Декор: RasterLayer (текстуры, небо, домик, дерево, песочница); в песочнице — кривая дракона через DragonFractal.DrawEmbedded (класс в scenes/2d/vector/figures/, общий с векторной сценой).
+- При включённом размытии: кадр 480×320 читается в RGBA (RasterBuffer), затем гауссово RgbaBlur; радиус — меню «Сцена» (1 / 2 / 4) и клавиша B.
+- Персонаж: спрайт мальчика (SpriteAtlas, SpriteDraw); позиция мальчика — BoyWalk (scenes/2d/vector/core/, общий с вектором), стрелки через ArrowWalk (control/).
+- Флаг CrowFlightAnimationEnabled синхронизируется с 3D и вектором (меню «полёт вороны»); отдельной отрисовки вороны в растре нет.
+- Тематика и палитра согласованы с остальными режимами (Palette).
+
+Структура папок проекта
+- app/ — точка входа и форма: Program.cs, MainForm.cs (+ Designer, resx).
+- core/ — AppMode, IAppScene, Scenes (режимы и переключение сцен).
+- control/ — всё управление и ввод (отдельный файл на каждую роль): KeyState (опрос клавиш), ArrowWalk (стрелки мальчика), CrowKeys (ворона IKJLUM), FlyMove (WASD камеры), DragLook (ЛКМ + обзор), KeyEdge (нажатие «по фронту»), FormShortcuts (горячие клавиши окна, IFormShortcuts).
+- audio/ — Sounds.cs (звуковые эффекты).
+- graphics/ — OpenGL: FlyCamera, GlView, GlBase, GlSun, Textures (+ TexLoader), DiskShadow, BoxQuads, IBlurRgba, RgbaBlur.
+- math/ — DragonCurve, CubicSpline, BallSplines, LatheMesh.
+- scenes/ — сцены: 3d/ (Scene3D; setup/, world/, meshes/), 2d/vector/ (core/, figures/), 2d/raster/ (корень + pipeline/).
+- infrastructures/ — прочая обвязка: StepTimer, AppDialogs, Palette (цвета темы).
+- Properties/, assets/ — ресурсы и сборка.
+
+Где в коде (детали по сценам)
+- scenes/2d/raster/ — Scene2DRaster, RasterLayer; pipeline/ — RasterBuffer, SpriteAtlas, SpriteDraw.
+- scenes/2d/vector/ — core/ — Scene2DVector, Layout2D, BoyWalk; figures/ — VectorBackdrop, DragonFractal, BallRevolution, BoyDraw, CrowFlight, CrowDraw.
+- scenes/3d/ — Scene3D; setup/ — Layout3D, Camera3D, CollideXZ; world/ — World3D, Particles3D; meshes/ — *Object.cs, Meshes.cs.

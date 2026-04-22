@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8E2D3ACA-FEFB-4FE9-9A55-3B5DEB8070BA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>project_PRI122_Smirnov</RootNamespace>
+    <AssemblyName>project_PRI122_Smirnov</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="Tao.DevIl, Version=1.6.8.3, Culture=neutral, PublicKeyToken=7ec4053013524957, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.DevIl.dll</HintPath>
+    </Reference>
+    <Reference Include="Tao.FreeGlut, Version=2.4.0.2, Culture=neutral, PublicKeyToken=6e602a6ad6c0d06d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.FreeGlut.dll</HintPath>
+    </Reference>
+    <Reference Include="Tao.OpenGl, Version=2.1.0.12, Culture=neutral, PublicKeyToken=1ca010269a4501ef, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.OpenGl.dll</HintPath>
+    </Reference>
+    <Reference Include="Tao.Platform.Windows, Version=1.0.0.5, Culture=neutral, PublicKeyToken=701104b2da67a104, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.Platform.Windows.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="core\AppMode.cs" />
+    <Compile Include="core\IAppScene.cs" />
+    <Compile Include="core\Scenes.cs" />
+    <Compile Include="control\ArrowWalk.cs" />
+    <Compile Include="control\CrowKeys.cs" />
+    <Compile Include="control\DragLook.cs" />
+    <Compile Include="control\FlyMove.cs" />
+    <Compile Include="control\FormShortcuts.cs" />
+    <Compile Include="control\KeyEdge.cs" />
+    <Compile Include="control\KeyState.cs" />
+    <Compile Include="audio\Sounds.cs" />
+    <Compile Include="math\BallSplines.cs" />
+    <Compile Include="math\CubicSpline.cs" />
+    <Compile Include="math\DragonCurve.cs" />
+    <Compile Include="math\LatheMesh.cs" />
+    <Compile Include="graphics\BoxQuads.cs" />
+    <Compile Include="graphics\IBlurRgba.cs" />
+    <Compile Include="graphics\RgbaBlur.cs" />
+    <Compile Include="graphics\GlBase.cs" />
+    <Compile Include="graphics\Textures.cs" />
+    <Compile Include="graphics\FlyCamera.cs" />
+    <Compile Include="graphics\DiskShadow.cs" />
+    <Compile Include="graphics\GlSun.cs" />
+    <Compile Include="graphics\GlView.cs" />
+    <Compile Include="scenes\2d\raster\Scene2DRaster.cs" />
+    <Compile Include="scenes\2d\raster\RasterLayer.cs" />
+    <Compile Include="scenes\2d\raster\pipeline\RasterBuffer.cs" />
+    <Compile Include="scenes\2d\raster\pipeline\SpriteAtlas.cs" />
+    <Compile Include="scenes\2d\raster\pipeline\SpriteDraw.cs" />
+    <Compile Include="scenes\2d\vector\core\Scene2DVector.cs" />
+    <Compile Include="scenes\2d\vector\core\Layout2D.cs" />
+    <Compile Include="scenes\2d\vector\core\BoyWalk.cs" />
+    <Compile Include="scenes\2d\vector\figures\VectorBackdrop.cs" />
+    <Compile Include="scenes\2d\vector\figures\BallRevolution.cs" />
+    <Compile Include="scenes\2d\vector\figures\BoyDraw.cs" />
+    <Compile Include="scenes\2d\vector\figures\CrowDraw.cs" />
+    <Compile Include="scenes\2d\vector\figures\CrowFlight.cs" />
+    <Compile Include="scenes\2d\vector\figures\DragonFractal.cs" />
+    <Compile Include="scenes\3d\Scene3D.cs" />
+    <Compile Include="scenes\3d\setup\Layout3D.cs" />
+    <Compile Include="scenes\3d\setup\Camera3D.cs" />
+    <Compile Include="scenes\3d\setup\CollideXZ.cs" />
+    <Compile Include="scenes\3d\world\World3D.cs" />
+    <Compile Include="scenes\3d\world\Particles3D.cs" />
+    <Compile Include="scenes\3d\meshes\BallObject.cs" />
+    <Compile Include="scenes\3d\meshes\BenchObject.cs" />
+    <Compile Include="scenes\3d\meshes\BoyObject.cs" />
+    <Compile Include="scenes\3d\meshes\ClimbFrameObject.cs" />
+    <Compile Include="scenes\3d\meshes\CrowObject.cs" />
+    <Compile Include="scenes\3d\meshes\FenceObject.cs" />
+    <Compile Include="scenes\3d\meshes\GrassTuftsObject.cs" />
+    <Compile Include="scenes\3d\meshes\GroundObject.cs" />
+    <Compile Include="scenes\3d\meshes\HedgeObject.cs" />
+    <Compile Include="scenes\3d\meshes\Meshes.cs" />
+    <Compile Include="scenes\3d\meshes\NestObject.cs" />
+    <Compile Include="scenes\3d\meshes\PlayhouseObject.cs" />
+    <Compile Include="scenes\3d\meshes\SandboxObject.cs" />
+    <Compile Include="scenes\3d\meshes\SandboxToolsObject.cs" />
+    <Compile Include="scenes\3d\meshes\SunObject.cs" />
+    <Compile Include="scenes\3d\meshes\SwingSetObject.cs" />
+    <Compile Include="scenes\3d\meshes\TreeObject.cs" />
+    <Compile Include="infrastructures\AppDialogs.cs" />
+    <Compile Include="infrastructures\Palette.cs" />
+    <Compile Include="infrastructures\StepTimer.cs" />
+    <Compile Include="app\Program.cs" />
+    <Compile Include="app\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="app\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="app\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <Content Include="SceneElementsReport.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="assets\textures\*.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\textures\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\sprites\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\sprites\*.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\sounds\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
